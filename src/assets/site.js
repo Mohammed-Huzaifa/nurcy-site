@@ -102,7 +102,7 @@
       }
       submit.disabled = true;
       submit.textContent = "Sending…";
-      fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+      fetch(form.action, { method: "POST", body: new URLSearchParams(new FormData(form)), headers: { Accept: "application/json" } })
         .then(function (r) { return r.json().catch(function () { return { error: "fail" }; }); })
         .then(function (data) {
           if (data && data.ok) {
