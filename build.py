@@ -122,11 +122,24 @@ def icon(name, cls="", size=None):
 
 ARROW = icon("arrow", "arrow")
 
-LOGO_MARK = """<svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="26" fill="{tile}"/><path d="M48 80C48 80 24 57 24 40a24 24 0 0 1 48 0c0 17-24 40-24 40Z" fill="#F7F4EE"/><path d="M48 31v18M39 40h18" stroke="#C9F05B" stroke-width="7" stroke-linecap="round"/></svg>"""
+# Nurcy logo: arch with a house, and the "Nurcy" wordmark (brand/ arch version).
+WORD_PATH = "M337.9 216Q333.5 216 330.2 212.7Q327 209.5 327 205.1V86.9Q327 82.5 330.2 79.3Q333.5 76 337.9 76H347.3Q358.2 76 363.2 85.6L403.5 161.7Q403.5 161.9 403.7 161.9Q403.9 161.9 403.9 161.7V86.9Q403.9 82.5 407.1 79.3Q410.4 76 414.8 76H424.2Q428.6 76 431.9 79.3Q435.1 82.5 435.1 86.9V205.1Q435.1 209.5 431.9 212.7Q428.6 216 424.2 216H414.8Q403.9 216 398.9 206.4L358.6 130.3Q358.6 130.1 358.4 130.1Q358.2 130.1 358.2 130.3V205.1Q358.2 209.5 355 212.7Q351.7 216 347.3 216Z M493.4 217.9Q476.6 217.9 469 208.5Q461.4 199.1 461.4 176.3V127.2Q461.4 122.8 464.7 119.5Q467.9 116.3 472.3 116.3H480.8Q485.2 116.3 488.5 119.5Q491.7 122.8 491.7 127.2V174.2Q491.7 185.3 494.7 189.4Q497.7 193.6 504.9 193.6Q511.7 193.6 517.2 188.1Q522.8 182.6 522.8 176.3V127.2Q522.8 122.8 526 119.5Q529.3 116.3 533.7 116.3H542.9Q547.3 116.3 550.6 119.5Q553.9 122.8 553.9 127.2V205.1Q553.9 209.5 550.6 212.7Q547.3 216 542.9 216H535.1Q530.5 216 527.3 212.8Q524.1 209.7 523.9 205.1V203.5Q523.9 203.3 523.7 203.3L523.4 203.7Q510.9 217.9 493.4 217.9Z M589.9 216Q585.5 216 582.3 212.7Q579.2 209.5 579.2 205.1V127.2Q579.2 122.8 582.3 119.5Q585.5 116.3 589.9 116.3H599.3Q603.7 116.3 606.9 119.5Q610 122.8 610 127.2V135.3Q610 135.5 610.2 135.5Q610.6 135.5 610.6 135.3Q622.5 119.3 643.8 116.7Q648.2 116.1 651.4 119.3Q654.5 122.6 654.5 127.2V128.7Q654.5 133.2 651.4 136.4Q648.2 139.7 643.6 140.1Q628.1 141.8 619.5 150.7Q611 159.6 611 173.8V205.1Q611 209.5 607.8 212.7Q604.7 216 600.3 216Z M720.5 217.9Q695.8 217.9 682.5 204.9Q669.3 191.8 669.3 166.1Q669.3 141 682.1 127.7Q694.8 114.4 718.6 114.4Q726.5 114.4 739.5 116.1Q744.3 116.8 747.3 120.4Q750.2 123.9 750.2 128.7V130.7Q750.2 134.7 747 137.2Q743.7 139.7 739.7 138.9Q731.8 137.6 723.4 137.6Q712.5 137.6 707.2 144.4Q701.9 151.2 701.9 166.1Q701.9 181.5 707.6 188.1Q713.2 194.7 725.3 194.7Q734.3 194.7 741.4 193.2Q745.4 192.2 748.6 194.7Q751.8 197.2 751.8 201.2V203.2Q751.8 207.9 748.7 211.7Q745.6 215.4 741 216.2Q730.5 217.9 720.5 217.9Z M802.8 214.5 770.4 126.4Q768.8 122.8 771.1 119.5Q773.4 116.3 777.5 116.3H789.6Q794.2 116.3 798 119.2Q801.8 122.2 803 126.8L817.6 186.5Q817.6 186.7 817.7 186.7Q817.9 186.7 817.9 186.5L835.4 126.6Q836.5 122 840.5 119.2Q844.4 116.3 849.4 116.3H859.9Q863.8 116.3 866.1 119.5Q868.4 122.8 867 126.4L821.8 248Q820 252.6 816 255.4Q812 258.2 807.2 258.2H796.6Q792.6 258.2 790.5 255Q788.4 251.9 789.9 248.2L802.8 217.5Q803 216.8 803 216Q803 215.2 802.8 214.5Z"
+
+
+def logo_svg(dark=False, mark_only=False, cls="", label="Nurcy"):
+    arch, stroke, house, door, word = ("#F7F4EE", "#12302F", "#9BB89A", "#F7F4EE", "#F7F4EE") if dark else ("#12302F", "#F7F4EE", "#9BB89A", "#12302F", "#12302F")
+    mark = (f'<path d="M0 285V140a140 140 0 0 1 280 0v145Z" fill="{arch}"/>'
+            f'<path d="M66 263V159l74-60 74 60v104" fill="none" stroke="{stroke}" stroke-width="38" stroke-linejoin="round"/>'
+            f'<path d="M66 263V159l74-60 74 60v104Z" fill="{house}"/>'
+            f'<rect x="116" y="192" width="48" height="93" fill="{door}"/>')
+    c = f' class="{cls}"' if cls else ""
+    if mark_only:
+        return f'<svg{c} viewBox="0 0 280 285" role="img" aria-label="{label}">{mark}</svg>'
+    return f'<svg{c} viewBox="0 0 876 285" role="img" aria-label="{label}">{mark}<path d="{WORD_PATH}" fill="{word}"/></svg>'
 
 
 def logo(dark=False):
-    return f'<a href="/" class="logo" aria-label="Nurcy home">{LOGO_MARK.format(tile="#0B6E66" if dark else "#12302F")}<span>nurcy</span></a>'
+    return f'<a href="/" class="logo" aria-label="Nurcy home">{logo_svg(dark, label="Nurcy")}</a>'
 
 
 PLAY_ICON = """<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 2.1 13.7 12 3.6 21.9c-.4-.2-.6-.6-.6-1.1V3.2c0-.5.2-.9.6-1.1z"/><path fill="#ffce00" d="m17.1 8.6-3.4 3.4 3.4 3.4 3.9-2.2c1.1-.6 1.1-1.8 0-2.4z"/><path fill="#ff3a44" d="M13.7 12 3.6 21.9c.4.2.9.2 1.4-.1l12.1-6.4z"/><path fill="#00f076" d="M3.6 2.1c.4-.2.9-.2 1.4.1l12.1 6.4-3.4 3.4z"/></svg>"""
@@ -316,7 +329,8 @@ def footer():
   <div class="wrap">
     <div class="foot-top">
       <div>
-        <p class="serif">Care at home, booked <em>with care.</em></p>
+        {logo(True)}
+        <p class="serif" style="margin-top:2rem">Care at home, booked <em>with care.</em></p>
         {store_buttons()}
       </div>
       <nav class="foot-cols" aria-label="Footer">{cols}</nav>
@@ -330,7 +344,7 @@ def footer():
       <p>© {YEAR} {CO['legal_name']} · CIN {CO['cin']}</p>
       <nav aria-label="Legal">{legal}</nav>
     </div>
-    <div class="wordmark" aria-hidden="true">nurcy</div>
+    <svg class="wordmark" viewBox="322 70 552 192" aria-hidden="true"><path d="{WORD_PATH}" fill="currentColor"/></svg>
   </div>
 </footer>"""
 
@@ -371,7 +385,7 @@ def phone_mock():
     return f"""<div class="phone" role="img" aria-label="The Nurcy app during a visit: nurse on the way, with an itemised receipt">
   <div class="screen">
     <div class="island"></div>
-    <div class="appbar"><b>nurcy</b><span>NC-1042</span></div>
+    <div class="appbar">{logo_svg(cls="mini")}<span>NC-1042</span></div>
     <div class="status"><small>Live · Wound dressing</small><b>Nurse on the way</b><span>Arriving 4:20 to 4:35 pm</span><div class="bar2"><i></i></div></div>
     <div class="who"><span class="avatar">A</span><span><b>Asha K.</b><small>Reg. KNC 00000 · Sample Hospital</small></span></div>
     <ol>
