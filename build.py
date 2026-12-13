@@ -430,7 +430,6 @@ def home():
 <section class="hero on-dark">
   <div class="hero-frame">
     <img src="/assets/img/nurse-home.jpg" width="1536" height="1024" alt="Illustration: a nurse in a blue uniform checks an older woman's blood pressure at her bedside." fetchpriority="high">
-    <span class="ai-tag" title="AI-generated image. Not a real nurse or patient.">AI-generated image</span>
     <div class="hero-body">
       <span class="label rise-now"><span class="dot"></span>Home nursing · {C['city']}</span>
       <h1 class="rise-now d1">Hospital nurses, <em>at your home.</em></h1>
