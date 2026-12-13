@@ -16,6 +16,26 @@
     menu.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setOpen(false); }); });
   }
 
+  // ---- Reveal on scroll (content stays visible without JS) ----
+  var rises = document.querySelectorAll(".rise");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    rises.forEach(function (el) { io.observe(el); });
+  } else {
+    rises.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  // ---- Phones: show the download bar once the hero has scrolled away ----
+  var sticky = document.querySelector("[data-sticky]");
+  var heroEl = document.querySelector(".hero");
+  if (sticky && heroEl) {
+    var onScroll = function () { sticky.classList.toggle("show", heroEl.getBoundingClientRect().bottom < 80); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
   // ---- FAQ: search and topics ----
   var faq = document.querySelector("[data-faq]");
   if (faq) {
