@@ -447,14 +447,12 @@ def home():
     <div class="hero-body">
       <span class="label rise-now"><span class="dot"></span>Home nursing · {C['city']}</span>
       <h1 class="rise-now d1">Hospital nurses, <em>at your home.</em></h1>
-      <p class="lead rise-now d2">Book a nurse from a registered {C['city']} hospital for injections, dressings and check-ups at home. See the price upfront and follow the visit live.</p>
+      <p class="lead rise-now d2">Book a nurse from a registered {C['city']} hospital for injections, dressings and check-ups at home.</p>
       <div class="rise-now d3">{store_buttons()}</div>
     </div>
     <div class="hero-facts rise-now d3">
       <div><b>KPME</b><span>registered partner hospitals</span></div>
       <div><b>8 am – 8 pm</b><span>2-hour arrival windows</span></div>
-      <div><b>No markup</b><span>on the hospital's charge</span></div>
-      <div><b>₹0</b><span>to cancel before the nurse sets off</span></div>
     </div>
   </div>
 </section>
