@@ -299,7 +299,7 @@ def header(path, dark=False):
     mobile = "".join(f'<a class="row" href="{h}" style="--i:{n}">{label}</a>' for n, (h, label) in enumerate(rows))
     return f"""
 <a class="skip" href="#main">Skip to content</a>
-<div class="emergency" role="note">{icon("phone")} Not for medical emergencies. Call <a href="tel:112">112</a> or <a href="tel:108">108</a></div>
+<div class="emergency" role="note">{icon("phone")} For medical emergencies call <a href="tel:108">108</a> or <a href="tel:112">112</a></div>
 <header class="site-header">
   <div class="bar">
     {logo(dark)}
