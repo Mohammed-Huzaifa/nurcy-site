@@ -120,7 +120,7 @@ def icon(name, cls="", size=None):
     return f'<svg{c}{s} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>'
 
 
-ARROW = icon("arrow", "arrow")
+ARROW = ""
 
 # Nurcy logo: arch with a house, and the "Nurcy" wordmark (brand/ arch version).
 WORD_PATH = "M337.9 216Q333.5 216 330.2 212.7Q327 209.5 327 205.1V86.9Q327 82.5 330.2 79.3Q333.5 76 337.9 76H347.3Q358.2 76 363.2 85.6L403.5 161.7Q403.5 161.9 403.7 161.9Q403.9 161.9 403.9 161.7V86.9Q403.9 82.5 407.1 79.3Q410.4 76 414.8 76H424.2Q428.6 76 431.9 79.3Q435.1 82.5 435.1 86.9V205.1Q435.1 209.5 431.9 212.7Q428.6 216 424.2 216H414.8Q403.9 216 398.9 206.4L358.6 130.3Q358.6 130.1 358.4 130.1Q358.2 130.1 358.2 130.3V205.1Q358.2 209.5 355 212.7Q351.7 216 347.3 216Z M493.4 217.9Q476.6 217.9 469 208.5Q461.4 199.1 461.4 176.3V127.2Q461.4 122.8 464.7 119.5Q467.9 116.3 472.3 116.3H480.8Q485.2 116.3 488.5 119.5Q491.7 122.8 491.7 127.2V174.2Q491.7 185.3 494.7 189.4Q497.7 193.6 504.9 193.6Q511.7 193.6 517.2 188.1Q522.8 182.6 522.8 176.3V127.2Q522.8 122.8 526 119.5Q529.3 116.3 533.7 116.3H542.9Q547.3 116.3 550.6 119.5Q553.9 122.8 553.9 127.2V205.1Q553.9 209.5 550.6 212.7Q547.3 216 542.9 216H535.1Q530.5 216 527.3 212.8Q524.1 209.7 523.9 205.1V203.5Q523.9 203.3 523.7 203.3L523.4 203.7Q510.9 217.9 493.4 217.9Z M589.9 216Q585.5 216 582.3 212.7Q579.2 209.5 579.2 205.1V127.2Q579.2 122.8 582.3 119.5Q585.5 116.3 589.9 116.3H599.3Q603.7 116.3 606.9 119.5Q610 122.8 610 127.2V135.3Q610 135.5 610.2 135.5Q610.6 135.5 610.6 135.3Q622.5 119.3 643.8 116.7Q648.2 116.1 651.4 119.3Q654.5 122.6 654.5 127.2V128.7Q654.5 133.2 651.4 136.4Q648.2 139.7 643.6 140.1Q628.1 141.8 619.5 150.7Q611 159.6 611 173.8V205.1Q611 209.5 607.8 212.7Q604.7 216 600.3 216Z M720.5 217.9Q695.8 217.9 682.5 204.9Q669.3 191.8 669.3 166.1Q669.3 141 682.1 127.7Q694.8 114.4 718.6 114.4Q726.5 114.4 739.5 116.1Q744.3 116.8 747.3 120.4Q750.2 123.9 750.2 128.7V130.7Q750.2 134.7 747 137.2Q743.7 139.7 739.7 138.9Q731.8 137.6 723.4 137.6Q712.5 137.6 707.2 144.4Q701.9 151.2 701.9 166.1Q701.9 181.5 707.6 188.1Q713.2 194.7 725.3 194.7Q734.3 194.7 741.4 193.2Q745.4 192.2 748.6 194.7Q751.8 197.2 751.8 201.2V203.2Q751.8 207.9 748.7 211.7Q745.6 215.4 741 216.2Q730.5 217.9 720.5 217.9Z M802.8 214.5 770.4 126.4Q768.8 122.8 771.1 119.5Q773.4 116.3 777.5 116.3H789.6Q794.2 116.3 798 119.2Q801.8 122.2 803 126.8L817.6 186.5Q817.6 186.7 817.7 186.7Q817.9 186.7 817.9 186.5L835.4 126.6Q836.5 122 840.5 119.2Q844.4 116.3 849.4 116.3H859.9Q863.8 116.3 866.1 119.5Q868.4 122.8 867 126.4L821.8 248Q820 252.6 816 255.4Q812 258.2 807.2 258.2H796.6Q792.6 258.2 790.5 255Q788.4 251.9 789.9 248.2L802.8 217.5Q803 216.8 803 216Q803 215.2 802.8 214.5Z"
@@ -273,11 +273,10 @@ def head(title, desc, path):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#F7F4EE">
+<meta name="theme-color" content="#12302F">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/manrope-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={BUILD_ID}">
 <script>document.documentElement.classList.add("js")</script>
 <meta property="og:type" content="website">
@@ -292,18 +291,18 @@ def head(title, desc, path):
 </head>"""
 
 
-def header(path):
+def header(path, dark=False):
     links = "".join(
         f'<a href="{h}"{" aria-current=\"page\"" if path.startswith(h) else ""}>{label}</a>' for h, label in NAV
     )
     rows = NAV + [("/about/", "About us"), ("/contact/", "Contact"), ("/complaint/", "Raise a complaint")]
-    mobile = "".join(f'<a class="row" href="{h}">{label}<span>{n+1:02d}</span></a>' for n, (h, label) in enumerate(rows))
+    mobile = "".join(f'<a class="row" href="{h}" style="--i:{n}">{label}</a>' for n, (h, label) in enumerate(rows))
     return f"""
 <a class="skip" href="#main">Skip to content</a>
 <div class="emergency" role="note">{icon("phone")} Not for medical emergencies. Call <a href="tel:112">112</a> or <a href="tel:108">108</a></div>
 <header class="site-header">
   <div class="bar">
-    {logo()}
+    {logo(dark)}
     <nav class="nav" aria-label="Main">{links}</nav>
     <div class="header-cta">
       <a class="btn btn-sm btn-ink" href="/download/">{GET_LABEL}</a>
@@ -323,14 +322,14 @@ def footer():
     )
     short = {"terms_of_use": "Terms", "privacy_policy": "Privacy", "cancellation_refund_policy": "Refunds", "grievance_policy": "Grievances"}
     legal = "".join(f'<a href="/legal/{k}/">{short[k]}</a>' for k, _ in LEGAL)
-    go = " · ".join(x for x in [e(G["name"]), f'<a href="mailto:{G["email"]}">{G["email"]}</a>', e(G["phone"])] if x)
+    go = ", ".join(x for x in [e(G["name"]), f'<a href="mailto:{G["email"]}">{G["email"]}</a>', e(G["phone"])] if x)
     return f"""
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-top">
       <div>
         {logo(True)}
-        <p class="serif" style="margin-top:2rem">Care at home, booked <em>with care.</em></p>
+        <p class="serif">Care at home, booked with care.</p>
         {store_buttons()}
       </div>
       <nav class="foot-cols" aria-label="Footer">{cols}</nav>
@@ -341,33 +340,32 @@ def footer():
       <div><span class="label">How Nurcy works</span><p>Booked through Nurcy. Care provided by KPME-registered partner hospitals through their own nurses.</p></div>
     </div>
     <div class="foot-base">
-      <p>© {YEAR} {CO['legal_name']} · CIN {CO['cin']}</p>
+      <p>© {YEAR} {CO['legal_name']}. CIN {CO['cin']}</p>
       <nav aria-label="Legal">{legal}</nav>
     </div>
-    <svg class="wordmark" viewBox="322 70 552 192" aria-hidden="true"><path d="{WORD_PATH}" fill="currentColor"/></svg>
   </div>
 </footer>"""
 
 
-def page(path, title, desc, body, body_cls="", extra_head=""):
+def page(path, title, desc, body, body_cls="", extra_head="", dark_top=False):
     h = head(title, desc, path)
     if extra_head:
         h = h.replace("</head>", extra_head + "\n</head>")
+    body_cls = (body_cls + " dark-top").strip() if dark_top else body_cls
     cls = f' class="{body_cls}"' if body_cls else ""
-    return f"{h}\n<body{cls}>{header(path)}\n<main id=\"main\">{body}</main>{footer()}\n</body>\n</html>\n"
+    return f"{h}\n<body{cls}>{header(path, dark_top)}\n<main id=\"main\">{body}</main>{footer()}\n</body>\n</html>\n"
 
 
 def page_head(label, title, lead="", dark=False, extra=""):
     lp = f'<p class="lead">{lead}</p>' if lead else ""
     return f"""<section class="page-head{' dark on-dark' if dark else ''}"><div class="wrap">
-<span class="label rise-now">{label}</span>
 <div class="row"><h1 class="rise-now d1">{title}</h1><div class="rise-now d2">{lp}{extra}</div></div>
 </div></section>"""
 
 
 def sec_head(label, title, lead="", split=True):
     lp = f'<p class="lead">{lead}</p>' if lead else ""
-    return f'<div class="sec-head{" split" if split and lead else ""} rise"><div><span class="label teal" style="display:block;margin-bottom:1rem">{label}</span><h2>{title}</h2></div>{lp}</div>'
+    return f'<div class="sec-head{" split" if split and lead else ""}"><h2>{title}</h2>{lp}</div>'
 
 
 def ticker(items):
@@ -375,150 +373,178 @@ def ticker(items):
     return f'<div class="ticker" aria-hidden="true"><div class="ticker-track">{spans}{spans}</div></div>'
 
 
-def cta(title="Care at home, <em>a few taps away.</em>", lead="Download Nurcy, book a visit from a registered hospital, and cancel for free until the nurse sets off."):
+def cta(title="Care at home, <em>a few taps away.</em>", lead="Download Nurcy and book a visit from a registered Bengaluru hospital."):
     return f"""<section class="section sand"><div class="wrap cta rise">
 <span class="label">The Nurcy app</span><h2>{title}</h2><p class="lead">{lead}</p>{store_buttons()}
 </div></section>"""
 
 
-def phone_mock():
-    return f"""<div class="phone" role="img" aria-label="The Nurcy app during a visit: nurse on the way, with an itemised receipt">
-  <div class="screen">
-    <div class="island"></div>
-    <div class="appbar">{logo_svg(cls="mini")}<span>NC-1042</span></div>
-    <div class="status"><small>Live · Wound dressing</small><b>Nurse on the way</b><span>Arriving 4:20 to 4:35 pm</span><div class="bar2"><i></i></div></div>
-    <div class="who"><span class="avatar">A</span><span><b>Asha K.</b><small>Reg. KNC 00000 · Sample Hospital</small></span></div>
-    <ol>
-      <li><span class="tick">{icon("check")}</span> Booked and paid</li>
-      <li><span class="tick">{icon("check")}</span> Accepted by the hospital</li>
-      <li><span class="tick">{icon("check")}</span> Nurse assigned</li>
-      <li><span class="now"></span> <b>On the way</b></li>
-      <li class="next"><span class="todo"></span> Visit started</li>
-      <li class="next"><span class="todo"></span> Visit completed</li>
-    </ol>
-    <div class="receipt">
-      <div><span>Hospital charge</span><b>Published rate</b></div>
-      <div><span>Nurcy fee</span><b>Separate line</b></div>
-      <div><span>Provided by</span><b>Sample Hospital</b></div>
-    </div>
-  </div>
+def app_screens(only=None):
+    """The Nurcy app, drawn in HTML. Four screens that follow a booking."""
+    ok = f'<span class="ok">{icon("check")}</span>'
+    tick = f'<span class="t">{icon("check")}</span>'
+    screens = [
+        f"""<div class="s-top">Book a visit {logo_svg(mark_only=True, label="Nurcy")}</div>
+<p class="s-sub">For <b>Amma</b>, Indiranagar</p>
+<ul class="s-list">
+  <li class="s-item"><span class="ic">{icon("syringe")}</span><span><b>Injection</b><small>About 30 min</small></span></li>
+  <li class="s-item sel"><span class="ic">{icon("bandage")}</span><span><b>Wound dressing</b><small>About 45 min</small></span>{ok}</li>
+  <li class="s-item"><span class="ic">{icon("activity")}</span><span><b>Vitals check</b><small>About 30 min</small></span></li>
+</ul>
+<span class="s-btn">Continue</span>""",
+        f"""<div class="s-top">Choose a hospital</div>
+<p class="s-sub">Wound dressing, near Indiranagar</p>
+<ul class="s-list">
+  <li class="s-item sel"><span class="ic">{icon("hospital")}</span><span><b>Partner Hospital</b><small>Indiranagar</small><span class="s-badge">{icon("shield")} KPME registered</span></span>{ok}</li>
+  <li class="s-item dim"><span class="ic">{icon("hospital")}</span><span><b>Partner Hospital</b><small>Domlur</small><span class="s-badge">{icon("shield")} KPME registered</span></span></li>
+</ul>
+<span class="s-btn">Continue</span>""",
+        f"""<div class="s-top">Pick a time</div>
+<p class="s-label">December</p>
+<div class="s-days"><span>Mon<b>14</b></span><span class="sel">Tue<b>15</b></span><span>Wed<b>16</b></span><span>Thu<b>17</b></span></div>
+<p class="s-label">Arrival window</p>
+<div class="s-slots"><span class="off">8 to 10 am</span><span>10 to 12</span><span>12 to 2 pm</span><span class="sel">2 to 4 pm</span><span>4 to 6 pm</span><span>6 to 8 pm</span></div>
+<span class="s-btn">Review booking</span>""",
+        f"""<div class="s-top">Your visit</div>
+<div class="s-status"><small>Tue 15 Dec, 2 to 4 pm</small><b>Nurse assigned</b><span>Provided by Partner Hospital</span></div>
+<div class="s-nurse"><span class="av">A</span><span><b>Asha K.</b><small>Reg. no. KNC 00000</small></span></div>
+<ul class="s-steps">
+  <li>{tick} Booked and paid</li>
+  <li>{tick} Accepted by the hospital</li>
+  <li>{tick} Nurse assigned</li>
+  <li class="next"><span class="now"></span> On the way</li>
+  <li class="next"><span class="todo"></span> Visit completed</li>
+</ul>""",
+    ]
+    if only is not None:
+        return f'<div class="scr on">{screens[only]}</div>'
+    return "".join(f'<div class="scr{" on" if i == 0 else ""}" data-scr="{i}">{s}</div>' for i, s in enumerate(screens))
+
+
+def phone_mock(screen=3):
+    return f"""<div class="phone" role="img" aria-label="The Nurcy app: a booked visit, with the hospital, the nurse and each step">
+  <div class="screen"><div class="island"></div>{app_screens(screen)}</div>
 </div>"""
 
 
-# ---------------------------------------------------------------------------
-# Pages
-# ---------------------------------------------------------------------------
+HOUSE_MARK = """<svg class="mark" viewBox="0 0 280 285" aria-hidden="true">
+<path d="M0 285V140a140 140 0 0 1 280 0v145Z" fill="#F7F4EE"/>
+<g class="house"><path d="M66 263V159l74-60 74 60v104" fill="none" stroke="#12302F" stroke-width="38" stroke-linejoin="round"/>
+<path d="M66 263V159l74-60 74 60v104Z" fill="#9BB89A"/><rect x="116" y="192" width="48" height="93" fill="#12302F"/></g></svg>"""
+
+
 def home():
-    roles = [
-        ("01", "You", "Choose the service, the hospital and a 2-hour window in the app. Pay once, online, with every charge shown upfront."),
-        ("02", "Nurcy", "Takes the booking and payment, sends live updates, keeps your receipt, and handles cancellations, refunds and complaints."),
-        ("03", "The partner hospital", "A KPME-registered hospital accepts the booking, assigns one of its own nurses and is responsible for the care."),
+    chapters = [
+        ("Pick the care.", "Injections, wound dressing or a vitals check."),
+        ("Choose the hospital.", "Every option is registered under Karnataka's KPME Act."),
+        ("Pick a time.", "Two-hour arrival windows, from 8 am to 8 pm."),
+        ("A hospital nurse comes home.", "You see their name and registration number before they arrive."),
     ]
-    roles_html = "".join(f'<div class="rise d{i}"><span class="num">{n}</span><h3>{t}</h3><p>{b}</p></div>' for i, (n, t, b) in enumerate(roles))
-    svc_html = "".join(
-        f"""<article class="rise d{i}"><div class="meta"><span class="label teal">{i+1:02d}</span><span class="label">About {s['mins']} min</span></div>
-<h3 class="h3">{s['name']}</h3><p class="desc">{s['desc']}</p>
-<ul class="dash-list">{''.join(f'<li>{x}</li>' for x in s['inc'])}</ul>
-<div class="foot"><a class="more" href="/services/#{s['id']}">What's included {icon('arrow')}</a></div></article>"""
-        for i, s in enumerate(SERVICES)
+    ch_html = "".join(
+        f'<div class="chapter{" on" if i == 0 else ""}" data-ch="{i}"><span class="step">Step {i+1} of 4</span><h3>{t}</h3><p>{b}</p></div>'
+        for i, (t, b) in enumerate(chapters)
     )
-    steps = [
-        ("Choose a service", "Injection, wound dressing or a vitals check, for yourself or someone you care for."),
-        ("Pick a hospital and a time", "Compare each partner hospital's published charge, then choose a 2-hour window from 8 am to 8 pm."),
-        ("Follow the visit", "See who's coming and their registration number, then each step from on the way to completed."),
-        ("Get your receipt", "Itemised, naming the hospital that provided the care. Something wrong? Raise it in the app."),
-    ]
-    steps_html = "".join(f'<li><span class="n">{n+1:02d}</span><h3>{t}</h3><p>{b}</p></li>' for n, (t, b) in enumerate(steps))
-    trust = [
-        ("Verified hospitals", "KPME registration, published charges, waste authorisation and insurance, checked before a hospital goes live."),
-        ("Know your nurse", "The nurse's name and registration number are in the app before the visit."),
-        ("No markup", "The hospital's published charge, exactly. Nurcy's fee is always a separate line."),
-        ("Private by design", "Data stored in India, shared only with the hospital you book. Every access is logged."),
-        ("A record of every visit", "The nurse records what was done before a visit can be marked complete."),
-        ("Free cancellation", "Cancel until the nurse sets off and get a full refund. No cancellation charges."),
-    ]
-    trust_html = "".join(f'<div class="rise d{i % 2}"><span class="num">{n+1:02d}</span><h3>{t}</h3><p>{b}</p></div>' for i, (n, (t, b)) in enumerate(enumerate(trust)))
-    home_faq = [(q, FAQ_INDEX[q]) for q in ["Does Nurcy employ the nurses?", "How much does a visit cost?", "Can I cancel a booking?", "How do I get the Nurcy app?", "Is Nurcy for emergencies?"]]
+    svc_html = "".join(
+        f"""<a class="svc" href="/services/#{s['id']}"><span class="ic">{icon(s['icon'])}</span><span class="time">About {s['mins']} min</span>
+<h3>{s['name'].replace(' administration', 's')}</h3><p>{s['desc'].replace('A qualified nurse from the partner hospital ', 'A hospital nurse ')}</p><span class="go">What's included</span></a>"""
+        for s in SERVICES
+    )
+    home_faq = [(q, FAQ_INDEX[q]) for q in ["Does Nurcy employ the nurses?", "Is Nurcy for emergencies?", "How do I get the Nurcy app?"]]
 
     body = f"""
 <section class="hero on-dark">
-  <div class="hero-frame">
-    <img src="/assets/img/nurse-home.jpg" width="1536" height="1024" alt="Illustration: a nurse in a blue uniform checks an older woman's blood pressure at her bedside." fetchpriority="high">
-    <div class="hero-body">
-      <span class="label rise-now"><span class="dot"></span>Home nursing · {C['city']}</span>
-      <h1 class="rise-now d1">Hospital nurses, <em>at your home.</em></h1>
-      <p class="lead rise-now d2">Book a nurse from a registered {C['city']} hospital for injections, dressings and check-ups at home.</p>
-      <div class="rise-now d3">{store_buttons()}</div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1><span class="ln"><span>Hospital nurses,</span></span><span class="ln"><span>at your home.</span></span></h1>
+      <p class="lead">Book a nurse from a registered {C['city']} hospital for injections, dressings and check-ups at home.</p>
+      {store_buttons()}
     </div>
-    <div class="hero-facts rise-now d3">
-      <div><b>KPME</b><span>registered partner hospitals</span></div>
-      <div><b>8 am – 8 pm</b><span>2-hour arrival windows</span></div>
+    <figure class="arch hero-arch"><img src="/assets/img/nurse-home.jpg" width="1536" height="1024" alt="A nurse in a blue uniform checks an older woman's blood pressure at her bedside." fetchpriority="high"></figure>
+  </div>
+</section>
+
+<section class="story" data-words aria-label="Why Nurcy">
+  <div class="wrap">
+    <p class="story-text">Amma's dressing needs changing. You can't take another day off. <span class="hl">A nurse from a registered hospital can come to her.</span></p>
+  </div>
+</section>
+
+<section class="app-story" data-story aria-labelledby="how-title">
+  <div class="stage-in">
+    <h2 id="how-title" class="sr-only">How booking works</h2>
+    <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="wrap stage-grid">
+      <div class="device">
+        <div class="phone" role="img" aria-label="The Nurcy app: choosing a service, a hospital and a time, then the visit with the nurse's name and registration number">
+          <div class="screen"><div class="island"></div>{app_screens()}</div>
+        </div>
+      </div>
+      <div class="chapters">{ch_html}</div>
     </div>
   </div>
 </section>
 
-{ticker(["KPME-registered hospitals", "The hospital's own nurses", "Prices shown before you pay", "Free cancellation", "Live visit updates", "Data stored in India", "Itemised receipts", "Complaints answered in 24 hours"])}
-
-<section class="section"><div class="wrap">
-  <span class="label teal rise" style="display:block;margin-bottom:2rem">How Nurcy is different</span>
-  <p class="statement rise">Nurcy doesn't employ nurses. <span class="dim">Every visit you book is provided by a</span> registered partner hospital, <span class="dim">through a nurse on its own staff, under its own clinical responsibility.</span> <em>You always know who's responsible.</em></p>
-  <div class="ruled c3" style="margin-top:clamp(3rem,6vw,5rem)">{roles_html}</div>
-</div></section>
-
-<section class="section flush-top"><div class="wrap">
-  {sec_head("Services", "Three services, <em>clearly defined.</em>", "Every visit lists exactly what's included and what isn't, so there are no surprises at the door.")}
-  <div class="columns">{svc_html}</div>
-</div></section>
-
-<section class="section sand"><div class="wrap cols-2 center">
-  <div class="stage rise" style="background:var(--paper)">
-    {phone_mock()}
-    <div class="note-chip a">{icon("shield")}<span><b>KPME-registered</b>partner hospital</span></div>
-    <div class="note-chip b">{icon("receipt")}<span><b>Itemised receipt</b>no hidden charges</span></div>
+<section class="section dark on-dark">
+  <div class="wrap">
+    <div class="sec-head split"><h2>Nurcy books it. A hospital provides it.</h2>
+      <p class="lead">Every nurse is employed by a partner hospital registered under the KPME Act, and that hospital is responsible for the care.</p></div>
+    <div class="chain" data-inview>
+      <div class="track" aria-hidden="true"><b></b><i></i></div>
+      <div class="node"><span class="disc">{icon("hospital")}</span><b>Registered hospital<small>Checked by us first</small></b></div>
+      <div class="node"><span class="disc">{icon("usercheck")}</span><b>Its own nurse<small>Named in the app</small></b></div>
+      <div class="node"><span class="disc">{logo_svg(mark_only=True, label="Your home")}</span><b>Your home<small>Anywhere in {C['city']}</small></b></div>
+    </div>
+    <p class="bracket">Booking, payment, updates and support: <b>Nurcy</b></p>
+    <div class="facts">
+      <div class="fact">{icon("shield")}<h3>Checked before going live</h3><p>KPME registration, published charges, waste authorisation and insurance.</p></div>
+      <div class="fact">{icon("usercheck")}<h3>Know who's coming</h3><p>The nurse's name and registration number are in the app before the visit.</p></div>
+      <div class="fact">{icon("lock")}<h3>Private by design</h3><p>Your data stays in India and goes only to the hospital you book.</p></div>
+    </div>
+    <div class="actions" style="margin-top:2.5rem"><a class="more" href="/safety/">How we check hospitals</a></div>
   </div>
-  <div>
-    {sec_head("How it works", "From booking <em>to your door.</em>", split=False)}
-    <ol class="steps rise">{steps_html}</ol>
-    <div class="actions" style="margin-top:2rem"><a class="more" href="/how-it-works/">The full journey {icon("arrow")}</a></div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="moment" data-inview>
+      <img src="/assets/img/elder.jpg" width="1000" height="1333" loading="lazy" alt="An older woman resting her head on her hand, smiling.">
+      <div class="copy">
+        <h2>Book for Amma and Appa, wherever you are.</h2>
+        <p>Add your parents as patients and book their visits from your own phone.</p>
+      </div>
+    </div>
   </div>
-</div></section>
+</section>
 
-<section class="section"><div class="wrap">
-  {sec_head("Who it's for", "For the people <em>you care for.</em>", "Book for yourself, a parent across the city, or anyone in your family, from one account.")}
-  <div class="photos">
-    <a class="photo rise" href="/services/"><img src="/assets/img/family.jpg" width="1000" height="667" loading="lazy" alt="An older woman smiles at a baby lying on a bed."><span class="ai-tag">Illustrative photo</span>
-      <div class="cap"><span class="label">Families</span><p class="h3">Care that fits around your home.</p><p>Injections, dressings and checks without the trip, the queue or the wait.</p></div></a>
-    <a class="photo rise d1" href="/how-it-works/"><img src="/assets/img/elder.jpg" width="1000" height="1333" loading="lazy" alt="Portrait of an older woman resting her head on her hand."><span class="ai-tag">Illustrative photo</span>
-      <div class="cap"><span class="label">Parents</span><p class="h3">Book for them, from anywhere.</p><p>Add a parent as a patient and follow every visit from your phone.</p></div></a>
+<section class="section flush-top">
+  <div class="wrap">
+    <div class="sec-head split"><h2>Three services, clearly defined.</h2><p class="lead">Each one lists exactly what's included, so there are no surprises at the door.</p></div>
+    <div class="svc-row">{svc_html}</div>
+    <p class="swipe-hint" aria-hidden="true">Swipe to see all three</p>
   </div>
-</div></section>
+</section>
 
-<section class="section dark on-dark"><div class="wrap cols-2 wide-right">
-  <div class="sticky">
-    <span class="label" style="display:block;margin-bottom:1rem">Trust and safety</span>
-    <h2 class="rise">Care you can <em>check.</em></h2>
-    <p class="lead rise" style="margin-top:1.5rem">We can't be in your home. So we make sure the hospital that is meets the rules, that you know who's coming, and that there's a record of everything.</p>
-    <div class="actions" style="margin-top:2rem"><a class="more" href="/safety/">How we keep visits safe {icon("arrow")}</a></div>
+<section class="section mist">
+  <div class="wrap cols-2">
+    <div><h2>Good to know.</h2>
+      <div class="actions" style="margin-top:1.5rem"><a class="more" href="/faq/">All questions</a><a class="more" href="/complaint/">Raise a complaint</a></div></div>
+    <div>{faq_list(home_faq)}</div>
   </div>
-  <div class="ruled c2">{trust_html}</div>
-</div></section>
-
-<section class="section"><div class="wrap cols-2">
-  <div class="sticky">
-    <span class="label teal" style="display:block;margin-bottom:1rem">Questions</span>
-    <h2 class="rise">Good to <em>know.</em></h2>
-    <div class="actions" style="margin-top:2rem"><a class="more" href="/faq/">All questions {icon("arrow")}</a><a class="more" href="/complaint/">Raise a complaint {icon("arrow")}</a></div>
+  <div class="wrap" style="margin-top:clamp(3rem,7vw,5rem)">
+    <div class="hosp-band"><div><p class="h3">Run a registered hospital in {C['city']}?</p><p>Offer home visits with your own nurses, at your own charges.</p></div>
+      <a class="btn btn-ink" href="/hospitals/">Partner with Nurcy</a></div>
   </div>
-  <div class="rise">{faq_list(home_faq)}</div>
-</div></section>
+</section>
 
-<section class="section flush-top"><div class="wrap split-panels">
-  <div class="panel ink on-dark rise"><span class="label">For hospitals</span><p class="h3">Bring your nursing care home.</p><p class="muted">Reach families across {C['city']} with your own nurses, at your own published charges. We handle booking, payment and support.</p><div class="actions"><a class="more" href="/hospitals/">Partner with Nurcy {icon("arrow")}</a></div></div>
-  <div class="panel raised rise d1"><span class="label">Help</span><p class="h3">Something not right? Tell us.</p><p class="muted">We acknowledge every complaint within 24 hours and follow it up until it's closed, including with the hospital.</p><div class="actions"><a class="more" href="/complaint/">Raise a complaint {icon("arrow")}</a><a class="more" href="/contact/">Contact us {icon("arrow")}</a></div></div>
-</div></section>
-
-{cta()}
-<div class="sticky-get" data-sticky><a class="btn btn-ink" href="/download/">{GET_LABEL} {ARROW}</a></div>
+<section class="section dark on-dark">
+  <div class="wrap final" data-inview>
+    {HOUSE_MARK}
+    <h2>Care at home, a few taps away.</h2>
+    <p class="lead">Get the Nurcy app on Android or iPhone.</p>
+    {store_buttons()}
+  </div>
+</section>
+<div class="sticky-get" data-sticky><a class="btn btn-ink" href="/download/">{GET_LABEL}</a></div>
 """
     org = {
         "@context": "https://schema.org", "@type": "Organization", "name": "Nurcy", "url": C["site_url"],
@@ -526,9 +552,9 @@ def home():
         "address": {"@type": "PostalAddress", "streetAddress": CO["registered_office"], "addressLocality": "Bengaluru", "addressRegion": "Karnataka", "postalCode": "560045", "addressCountry": "IN"},
         "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": G["email"], "areaServed": "IN"},
     }
-    return page("/", "Nurcy · Hospital nurses at your home in Bengaluru",
+    return page("/", "Nurcy: hospital nurses at your home in Bengaluru",
                 "Book injections, wound dressings and vitals checks at home in Bengaluru, provided by KPME-registered partner hospitals through their own nurses. Get the Nurcy app.",
-                body, body_cls="has-sticky", extra_head=f'<script type="application/ld+json">{json.dumps(org)}</script>')
+                body, body_cls="has-sticky", extra_head=f'<script type="application/ld+json">{json.dumps(org)}</script>', dark_top=True)
 
 
 def services():
@@ -536,7 +562,7 @@ def services():
     for i, s in enumerate(SERVICES):
         rx = '<p class="small" style="margin-top:1.25rem;color:var(--teal)">Needs a doctor\'s prescription. Upload it in the app and keep the medicine ready.</p>' if s["rx"] else ""
         rows.append(f"""<article id="{s['id']}" class="cols-2 wide-right rise" style="padding-block:clamp(2.5rem,5vw,4rem);border-top:1px solid var(--rule-strong);scroll-margin-top:7rem">
-  <div><span class="label teal">{i+1:02d} · About {s['mins']} minutes</span><h2 style="margin-top:1rem;font-size:clamp(2rem,3.6vw,3rem)">{s['name']}</h2><p class="lead" style="margin-top:1rem">{s['desc']}</p>{rx}</div>
+  <div><span class="label teal">About {s['mins']} minutes</span><h2 style="margin-top:1rem;font-size:clamp(2rem,3.6vw,3rem)">{s['name']}</h2><p class="lead" style="margin-top:1rem">{s['desc']}</p>{rx}</div>
   <div class="ruled c2" style="align-self:end">
     <div><span class="label">Included</span><ul class="dash-list">{''.join(f'<li>{x}</li>' for x in s['inc'])}</ul></div>
     <div><span class="label">Not included</span><ul class="dash-list off">{''.join(f'<li>{x}</li>' for x in s['exc'])}</ul></div>
@@ -547,7 +573,7 @@ def services():
         ("Nurcy's platform fee", "Our fee for booking, payment, updates and support is always a separate line, with any GST on it, shown before you pay."),
         ("Nothing else", "No cancellation charges, and no cash to the nurse. If anyone asks you for extra money, please tell us."),
     ]
-    p_html = "".join(f'<div class="rise d{i}"><span class="num">{i+1:02d}</span><h3>{t}</h3><p>{b}</p></div>' for i, (t, b) in enumerate(prices))
+    p_html = "".join(f'<div class="rise d{i}"><h3>{t}</h3><p>{b}</p></div>' for i, (t, b) in enumerate(prices))
     body = (
         page_head("Services", "Nursing care at home, <em>clearly defined.</em>", "Every service is provided by a registered partner hospital through its own nurse. Here is exactly what each visit includes, and what it doesn't.")
         + f'<section class="section" style="padding-top:clamp(2rem,4vw,3rem)"><div class="wrap">{"".join(rows)}</div></section>'
@@ -583,7 +609,7 @@ def how():
         lis = ""
         for t, b in steps:
             n += 1
-            lis += f'<li><span class="n">{n:02d}</span><h3>{t}</h3><p>{b}</p></li>'
+            lis += f'<li><span class="n">{n}</span><h3>{t}</h3><p>{b}</p></li>'
         phases.append(f'<div class="rise" style="margin-bottom:3rem"><span class="label teal" style="display:block;margin-bottom:1rem">{title}</span><ol class="steps">{lis}</ol></div>')
     nurcy = ["Shows hospitals, prices and available times", "Takes your booking and payment", "Sends updates and keeps your receipt", "Handles cancellations, refunds and complaints", "Checks partner hospitals before they go live"]
     hosp = ["Accepts or declines the booking", "Chooses and assigns one of its own nurses", "Provides the care and is clinically responsible for it", "Supervises its nurses", "Investigates complaints about care"]
@@ -595,9 +621,9 @@ def how():
 <section class="section dark on-dark"><div class="wrap">{sec_head("Who does what", "Clear roles, <em>so you know who to ask.</em>")}
 <div class="ruled c2"><div><span class="num">Nurcy</span><p class="h3" style="color:var(--paper)">The booking</p><ul class="dash-list" style="color:var(--paper)">{''.join(f'<li style="color:rgb(247 244 238 / .78)">{x}</li>' for x in nurcy)}</ul></div>
 <div><span class="num">Partner hospital</span><p class="h3" style="color:var(--paper)">The care</p><ul class="dash-list">{''.join(f'<li style="color:rgb(247 244 238 / .78)">{x}</li>' for x in hosp)}</ul></div></div></div></section>
-<section class="section"><div class="wrap narrow rise" style="text-align:center"><span class="label teal">Changed your mind?</span><h2 style="margin-top:1rem">Cancel for free, <em>any time</em> before the nurse sets off.</h2>
+<section class="section"><div class="wrap narrow" style="text-align:center"><h2>Cancel for free, <em>any time</em> before the nurse sets off.</h2>
 <p class="lead" style="margin:1.25rem auto 0">If the hospital declines or cancels, you're refunded automatically. Refunds start within 1 working day.</p>
-<div class="actions" style="justify-content:center;margin-top:2rem"><a class="more" href="/legal/cancellation_refund_policy/">Read the refund policy {icon("arrow")}</a></div></div></section>"""
+<div class="actions" style="justify-content:center;margin-top:2rem"><a class="more" href="/legal/cancellation_refund_policy/">Read the refund policy</a></div></div></section>"""
         + cta()
     )
     return page("/how-it-works/", "How it works · Nurcy", "From booking to receipt: how a home nursing visit booked through the Nurcy app works, step by step.", body)
@@ -623,18 +649,18 @@ def safety():
     body = (
         page_head("Trust and safety", "Care you can <em>check.</em>", "We can't be in your home, but we can make sure the hospital that is meets the rules, that you know who's coming, and that there's a record of everything.", dark=True)
         + f'<section class="section"><div class="wrap">{sec_head("Before a hospital goes live", "What we <em>check.</em>", "A hospital can’t take a single booking until we’ve checked these documents.")}<div class="ruled c3">'
-        + "".join(f'<div class="rise d{i % 3}"><span class="num">{i+1:02d}</span><h3>{t}</h3><p>{b}</p></div>' for i, (t, b) in enumerate(checks))
+        + "".join(f'<div class="rise d{i % 3}"><h3>{t}</h3><p>{b}</p></div>' for i, (t, b) in enumerate(checks))
         + "</div></div></section>"
         + f'<section class="section sand"><div class="wrap">{sec_head("During the visit", "Visible from <em>start to finish.</em>")}<div class="ruled c2">'
-        + "".join(f'<div class="rise d{i % 2}"><span class="num">{i+1:02d}</span><h3>{t}</h3><p>{b}</p></div>' for i, (t, b) in enumerate(during))
+        + "".join(f'<div class="rise d{i % 2}"><h3>{t}</h3><p>{b}</p></div>' for i, (t, b) in enumerate(during))
         + "</div></div></section>"
         + f"""<section class="section"><div class="wrap cols-2">
-<div class="rise"><span class="label teal">Your data</span><h2 style="margin-top:1rem">Private <em>by design.</em></h2><ul class="dash-list" style="margin-top:2rem;font-size:1rem">{''.join(f'<li>{x}</li>' for x in data)}</ul><div class="actions" style="margin-top:2rem"><a class="more" href="/legal/privacy_policy/">Privacy policy {icon("arrow")}</a></div></div>
-<div class="rise d1"><span class="label teal">What we don't do</span><h2 style="margin-top:1rem">Clear <em>limits.</em></h2><ul class="dash-list" style="margin-top:2rem;font-size:1rem">{''.join(f'<li>{x}</li>' for x in limits)}</ul></div>
+<div><h2>Private <em>by design.</em></h2><ul class="dash-list" style="margin-top:2rem;font-size:1rem">{''.join(f'<li>{x}</li>' for x in data)}</ul><div class="actions" style="margin-top:2rem"><a class="more" href="/legal/privacy_policy/">Privacy policy</a></div></div>
+<div><h2>Clear <em>limits.</em></h2><ul class="dash-list" style="margin-top:2rem;font-size:1rem">{''.join(f'<li>{x}</li>' for x in limits)}</ul></div>
 </div></section>
 <section class="section flush-top"><div class="wrap split-panels">
 <div class="panel rise" style="background:rgb(180 35 24 / .07)"><span class="label" style="color:var(--alert)">In an emergency</span><p class="h3">Nurcy is not an emergency service.</p><p class="muted">If someone is seriously unwell, call straight away.</p><div class="actions"><a class="btn" style="background:var(--alert);color:#fff" href="tel:112">Call 112</a><a class="btn btn-line" href="tel:108">Ambulance 108</a></div></div>
-<div class="panel ink on-dark rise d1"><span class="label">Report a concern</span><p class="h3">Something worried you?</p><p class="muted">Tell us about anything during or after a visit. Safety concerns go to the hospital straight away.</p><div class="actions"><a class="btn btn-paper" href="/complaint/">Raise a concern {ARROW}</a></div></div>
+<div class="panel ink on-dark rise d1"><span class="label">Report a concern</span><p class="h3">Something worried you?</p><p class="muted">Tell us about anything during or after a visit. Safety concerns go to the hospital straight away.</p><div class="actions"><a class="btn btn-paper" href="/complaint/">Raise a concern</a></div></div>
 </div></section>"""
         + cta()
     )
@@ -667,13 +693,13 @@ def hospitals():
     ]
     body = (
         page_head("For hospitals", "Bring your nursing care <em>home.</em>", f"Families in {C['city']} book home nursing visits through Nurcy. Your hospital provides them with your own nurses, at your own notified charges.", dark=True,
-                  extra=f'<div class="actions"><a class="btn btn-paper" href="{portal}/partner/signup">Apply to join {ARROW}</a><a class="more" href="{portal}/partner/login">Hospital sign-in {icon("arrow")}</a></div>')
+                  extra=f'<div class="actions"><a class="btn btn-paper" href="{portal}/partner/signup">Apply to join</a><a class="more" href="{portal}/partner/login">Hospital sign-in</a></div>')
         + f'<section class="section"><div class="wrap">{sec_head("Why partner with Nurcy", "Home visits, <em>without building the technology.</em>")}<div class="ruled c3">'
-        + "".join(f'<div class="rise d{i % 3}"><span class="num">{i+1:02d}</span><h3>{t}</h3><p>{b}</p></div>' for i, (t, b) in enumerate(benefits))
+        + "".join(f'<div class="rise d{i % 3}"><h3>{t}</h3><p>{b}</p></div>' for i, (t, b) in enumerate(benefits))
         + "</div></div></section>"
         + f"""<section class="section sand"><div class="wrap cols-2">
 <div class="sticky">{sec_head("Getting started", "Live in <em>five steps.</em>", split=False)}<p class="lead">Most hospitals are ready to take bookings once their documents are checked.</p></div>
-<ol class="steps rise">{''.join(f'<li><span class="n">{i+1:02d}</span><h3>{t}</h3><p>{b}</p></li>' for i, (t, b) in enumerate(steps))}</ol>
+<ol class="steps rise">{''.join(f'<li><span class="n">{i+1}</span><h3>{t}</h3><p>{b}</p></li>' for i, (t, b) in enumerate(steps))}</ol>
 </div></section>
 <section class="section"><div class="wrap cols-2">
 <div><span class="label teal">Questions</span><h2 style="margin:1rem 0 2rem">Hospital <em>FAQs.</em></h2>{faq_list(faq)}
@@ -704,8 +730,8 @@ def faq_page():
 <div aria-live="polite">{groups}<p class="empty" data-empty>No questions match your search. Try another word, or <a class="text-link" href="/contact/">send us your question</a>.</p></div>
 </div></section>
 <section class="section flush-top"><div class="wrap split-panels">
-<div class="panel raised"><span class="label">Still have a question?</span><p class="h3">Send us a message.</p><p class="muted">The Nurcy team usually replies within one working day.</p><div class="actions"><a class="more" href="/contact/">Contact us {icon("arrow")}</a></div></div>
-<div class="panel ink on-dark"><span class="label">Something went wrong?</span><p class="h3">Raise a complaint.</p><p class="muted">We acknowledge every complaint within 24 hours.</p><div class="actions"><a class="more" href="/complaint/">Complaint form {icon("arrow")}</a></div></div>
+<div class="panel raised"><span class="label">Still have a question?</span><p class="h3">Send us a message.</p><p class="muted">The Nurcy team usually replies within one working day.</p><div class="actions"><a class="more" href="/contact/">Contact us</a></div></div>
+<div class="panel ink on-dark"><span class="label">Something went wrong?</span><p class="h3">Raise a complaint.</p><p class="muted">We acknowledge every complaint within 24 hours.</p><div class="actions"><a class="more" href="/complaint/">Complaint form</a></div></div>
 </div></section>"""
     )
     return page("/faq/", "FAQs · Nurcy", "Answers about the Nurcy app and booking home nursing in Bengaluru: services, prices, cancellations, refunds, safety and complaints.", body,
@@ -768,9 +794,9 @@ def form(kind):
     parts.append(f'<div><label class="consent"><input type="checkbox" name="consent" id="consent"><span>Nurcy may use these details to reply to me{extra}. See the <a href="/legal/privacy_policy/" class="text-link">privacy policy</a>.</span></label><p class="err" id="consent-err"></p></div>')
     parts.append('<p class="form-error" role="alert" data-error></p>')
     submit = {"complaint": "Submit complaint", "contact": "Send message", "partner": "Send enquiry"}[kind]
-    parts.append(f'<button class="btn btn-ink" type="submit" style="justify-self:start;min-height:52px;padding-inline:1.75rem">{submit} {ARROW}</button></form>')
+    parts.append(f'<button class="btn btn-ink" type="submit" style="justify-self:start;min-height:52px;padding-inline:1.75rem">{submit}</button></form>')
     t, b = SUCCESS[kind]
-    parts.append(f'<div class="success" role="status" tabindex="-1" data-success>{icon("done")}<p class="h3">{t}</p><p class="small muted" style="margin-top:.75rem">Your reference <span class="ref" data-ref></span></p><p class="muted" style="margin-top:1rem">{b}</p><div class="actions" style="margin-top:1.5rem"><a class="more" href="/">Back to home {icon("arrow")}</a></div></div>')
+    parts.append(f'<div class="success" role="status" tabindex="-1" data-success>{icon("done")}<p class="h3">{t}</p><p class="small muted" style="margin-top:.75rem">Your reference <span class="ref" data-ref></span></p><p class="muted" style="margin-top:1rem">{b}</p><div class="actions" style="margin-top:1.5rem"><a class="more" href="/">Back to home</a></div></div>')
     return "".join(parts)
 
 
@@ -789,7 +815,7 @@ def complaint():
   <div class="panel ink on-dark" style="padding:2rem"><span class="label">What happens next</span><ol class="timeline-mini" style="margin-top:1rem">{tl}</ol></div>
   <div style="margin-top:2.5rem">
     <div class="side-block"><span class="label teal">Grievance Officer</span><dl class="kv"><div><dt>Name</dt><dd>{e(G['name'])}</dd></div><div><dt>Email</dt><dd><a class="text-link" href="mailto:{G['email']}">{G['email']}</a></dd></div>{phone}<div><dt>Hours</dt><dd>{G['hours']}</dd></div><div><dt>By post</dt><dd>{CO['legal_name']}, {CO['registered_office']}</dd></div></dl>
-      <div class="actions" style="margin-top:1.25rem"><a class="more" href="/legal/grievance_policy/">Grievance policy {icon("arrow")}</a></div></div>
+      <div class="actions" style="margin-top:1.25rem"><a class="more" href="/legal/grievance_policy/">Grievance policy</a></div></div>
     <div class="side-block"><span class="label teal">Have the app?</span><p>Go to Help &amp; complaints and tap Raise a complaint to link it to your booking and follow replies in one thread.</p></div>
   </div>
 </aside></div></section>"""
@@ -806,7 +832,7 @@ def contact():
     reach.append(f'<div><dt>Complaints</dt><dd><a class="text-link" href="mailto:{G["email"]}">{G["email"]}</a></dd></div>')
     reach.append(f'<div><dt>Hours</dt><dd>{G["hours"]}</dd></div>')
     shortcuts = [("/faq/", "Read the FAQs", "Quick answers on the app, prices and refunds."), ("/complaint/", "Raise a complaint", "About a booking, visit, payment or your data."), ("/hospitals/#enquiry", "Hospital partnerships", "Offer home visits through Nurcy.")]
-    sc = "".join(f'<a href="{h}" style="text-decoration:none"><span class="num">{i+1:02d}</span><h3>{t} →</h3><p>{b}</p></a>' for i, (h, t, b) in enumerate(shortcuts))
+    sc = "".join(f'<a href="{h}" style="text-decoration:none"><h3>{t}</h3><p>{b}</p></a>' for i, (h, t, b) in enumerate(shortcuts))
     body = (
         page_head("Contact", "We're here <em>to help.</em>", "Questions, feedback or anything else: send us a message and the Nurcy team will reply.")
         + f"""<section class="section" style="padding-top:clamp(2.5rem,5vw,4rem)"><div class="wrap">
@@ -824,7 +850,7 @@ def about():
     values = [("Transparent", "Every price, every party and every step is visible before you commit. No fine print, no hidden charges, no fake urgency."),
               ("Accountable", "Care comes from registered hospitals that are responsible for it. We stay responsible for your booking, payment and complaint until it's closed."),
               ("Respectful", "Your family's health information is private. We collect only what the visit needs and share it only with the hospital you choose.")]
-    details = [("Legal name", CO["legal_name"]), ("CIN", CO["cin"]), ("Registered office", CO["registered_office"]), ("Grievance Officer", f'{e(G["name"])} · {G["email"]}')]
+    details = [("Legal name", CO["legal_name"]), ("CIN", CO["cin"]), ("Registered office", CO["registered_office"]), ("Grievance Officer", f'{e(G["name"])}, {G["email"]}')]
     body = (
         page_head("About Nurcy", "Where care <em>comes home.</em>", f"Getting a nurse home in {C['city']} often means phone calls, uncertain prices and not knowing who will turn up. We're changing that.")
         + f"""<section class="section"><div class="wrap">
@@ -834,7 +860,7 @@ def about():
 <div class="rise d1"><p class="lead" style="max-width:none">We provide the technology: booking, payment, live updates, receipts and support. That way, every visit has a registered hospital behind it, and you always know who's responsible.</p></div>
 </div></div></section>
 <section class="section sand"><div class="wrap">{sec_head("What we stand for", "Three <em>promises.</em>")}
-<div class="ruled c3">{''.join(f'<div class="rise d{i}"><span class="num">{i+1:02d}</span><p class="h3">{t}</p><p>{b}</p></div>' for i, (t, b) in enumerate(values))}</div></div></section>
+<div class="ruled c3">{''.join(f'<div class="rise d{i}"><p class="h3">{t}</p><p>{b}</p></div>' for i, (t, b) in enumerate(values))}</div></div></section>
 <section class="section"><div class="wrap cols-2 wide-right"><div><span class="label teal">Company</span><h2 style="margin-top:1rem">The company <em>behind Nurcy.</em></h2></div>
 <dl class="table">{''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in details)}</dl></div></section>"""
         + cta()
@@ -849,18 +875,18 @@ def download():
     status = ("Download Nurcy for free on Android and iPhone." if ANY_LIVE else "Launching soon on Google Play and the App Store. The buttons go live on launch day.")
     stores = json.dumps({"play": C["play_url"] if C["play_live"] else "", "ios": C["appstore_url"] if C["appstore_live"] else ""})
     body = f"""<section class="section dark on-dark" style="padding-top:clamp(3.5rem,8vw,6rem)"><div class="wrap cols-2 center">
-<div><span class="label rise-now">The Nurcy app</span><h1 class="rise-now d1" style="margin-top:1.5rem">Care at home, <em>in your pocket.</em></h1><p class="lead rise-now d2" style="margin-top:1.5rem">{status}</p><div class="rise-now d3" style="margin-top:2.25rem">{store_buttons()}</div><p class="label" style="margin-top:1.25rem">Free · Android and iPhone</p></div>
-<div class="stage rise-now d2" style="background:var(--ink-2)">{phone_mock()}</div>
+<div><h1>Care at home, <em>in your pocket.</em></h1><p class="lead rise-now d2" style="margin-top:1.5rem">{status}</p><div class="rise-now d3" style="margin-top:2.25rem">{store_buttons()}</div><p class="muted" style="margin-top:1rem">Free on Android and iPhone.</p></div>
+<div class="stage">{phone_mock()}</div>
 </div></section>
 <section class="section"><div class="wrap">{sec_head("What you get", "Everything for a home visit, <em>in one app.</em>")}
-<div class="ruled c3">{''.join(f'<div class="rise d{i % 3}"><span class="num">{i+1:02d}</span><h3>{t}</h3><p>{b}</p></div>' for i, (t, b) in enumerate(features))}</div></div></section>
+<div class="ruled c3">{''.join(f'<div class="rise d{i % 3}"><h3>{t}</h3><p>{b}</p></div>' for i, (t, b) in enumerate(features))}</div></div></section>
 <script>window.NURCY_STORES={stores};</script>"""
     return page("/download/", "Download the Nurcy app", "Get Nurcy for Android and iPhone. Book home nursing from registered Bengaluru hospitals.", body)
 
 
 def not_found():
     body = page_head("404", "We couldn't find <em>that page.</em>", "It may have moved. Try the home page, or find an answer in our FAQs.",
-                     extra=f'<div class="actions"><a class="btn btn-ink" href="/">Go to home {ARROW}</a><a class="more" href="/faq/">Read the FAQs {icon("arrow")}</a></div>')
+                     extra=f'<div class="actions"><a class="btn btn-ink" href="/">Go to home</a><a class="more" href="/faq/">Read the FAQs</a></div>')
     return page("/404.html", "Page not found · Nurcy", "This page doesn't exist.", body + '<div style="height:20vh"></div>')
 
 # ---------------------------------------------------------------------------
@@ -970,9 +996,9 @@ def fill(body):
 
 
 def legal_page(kind, title, version, body):
-    draft = '<span class="draft">Draft · pending legal review</span>' if "draft" in version else ""
-    others = "".join(f'<a href="/legal/{k}/">{t}<span>→</span></a>' for k, t in LEGAL if k != kind)
-    content = f"""<section class="page-head"><div class="wrap"><span class="label">Legal · Version {e(version)}</span>
+    draft = '<span class="draft">Draft, pending legal review</span>' if "draft" in version else ""
+    others = "".join(f'<a href="/legal/{k}/">{t}</a>' for k, t in LEGAL if k != kind)
+    content = f"""<section class="page-head"><div class="wrap"><span class="label">Version {e(version)}</span>
 <h1 style="max-width:18ch">{title}</h1><p class="muted" style="margin-top:1rem">{CO['legal_name']}</p>{draft}</div></section>
 <section class="section" style="padding-top:clamp(2.5rem,5vw,4rem)"><div class="wrap cols-2 wide-left"><article class="legal">{md(fill(body))}</article>
 <aside class="sticky"><span class="label teal">Other policies</span><nav class="toc" style="margin-top:1rem">{others}</nav><p class="small muted" style="margin-top:1.5rem">Questions? Email <a class="text-link" href="mailto:{G['email']}">{G['email']}</a>.</p></aside></div></section>"""

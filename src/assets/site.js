@@ -10,31 +10,101 @@
       document.body.classList.toggle("menu-open", open);
       btn.setAttribute("aria-expanded", String(open));
       document.body.style.overflow = open ? "hidden" : "";
+      var h = document.querySelector(".site-header");
+      if (open && h) h.classList.remove("light");
+      if (!open) window.dispatchEvent(new Event("scroll"));
     };
     btn.addEventListener("click", function () { setOpen(!document.body.classList.contains("menu-open")); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
     menu.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setOpen(false); }); });
   }
 
-  // ---- Reveal on scroll (content stays visible without JS) ----
-  var rises = document.querySelectorAll(".rise");
+  // ---- One-off moments when a block comes into view ----
+  var inview = document.querySelectorAll("[data-inview]");
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    rises.forEach(function (el) { io.observe(el); });
+    }, { rootMargin: "0px 0px -15% 0px", threshold: 0.2 });
+    inview.forEach(function (el) { io.observe(el); });
   } else {
-    rises.forEach(function (el) { el.classList.add("in"); });
+    inview.forEach(function (el) { el.classList.add("in"); });
   }
 
-  // ---- Phones: show the download bar once the hero has scrolled away ----
+  // ---- Story line: each word lights up as it is read ----
+  var story = document.querySelector("[data-words]");
+  var words = [];
+  if (story) {
+    var split = function (node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (child) {
+        if (child.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            var w = document.createElement("span");
+            w.className = "w" + (node.classList && node.classList.contains("hl") ? " hl" : "");
+            w.textContent = part;
+            frag.appendChild(w);
+            words.push(w);
+          });
+          node.replaceChild(frag, child);
+        } else if (child.nodeType === 1) { split(child); }
+      });
+    };
+    split(story.querySelector(".story-text"));
+  }
+
+  // ---- App story: the phone stays while the steps change ----
+  var app = document.querySelector("[data-story]");
+  var chapters = app ? app.querySelectorAll(".chapter") : [];
+  var screens = app ? app.querySelectorAll(".scr") : [];
+  var bars = app ? app.querySelectorAll(".progress i") : [];
+  var current = -1;
+  var setStep = function (n) {
+    if (n === current) return;
+    current = n;
+    [chapters, screens].forEach(function (list) {
+      Array.prototype.forEach.call(list, function (el, i) { el.classList.toggle("on", i === n); el.classList.toggle("past", i < n); });
+    });
+  };
+
+  // ---- Header shadow, story progress and the phone download bar, on one scroll loop ----
+  var header = document.querySelector(".site-header");
   var sticky = document.querySelector("[data-sticky]");
   var heroEl = document.querySelector(".hero");
-  if (sticky && heroEl) {
-    var onScroll = function () { sticky.classList.toggle("show", heroEl.getBoundingClientRect().bottom < 80); };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-  }
+  var finalEl = document.querySelector(".final");
+  var ticking = false;
+  var progress = function (el) {
+    var r = el.getBoundingClientRect();
+    var range = r.height - window.innerHeight;
+    return range > 0 ? Math.min(1, Math.max(0, -r.top / range)) : (r.top < 0 ? 1 : 0);
+  };
+  var update = function () {
+    ticking = false;
+    if (header) {
+      header.classList.toggle("scrolled", window.scrollY > 8);
+      if (heroEl) header.classList.toggle("light", heroEl.getBoundingClientRect().bottom < header.offsetHeight && !document.body.classList.contains("menu-open"));
+    }
+    if (sticky && heroEl) {
+      // Shown between the hero and the closing download section, but not over the phone story.
+      var vh = window.innerHeight;
+      var inApp = app && app.getBoundingClientRect().top < vh && app.getBoundingClientRect().bottom > 0;
+      var atEnd = finalEl && finalEl.getBoundingClientRect().top < vh;
+      sticky.classList.toggle("show", heroEl.getBoundingClientRect().bottom < 80 && !inApp && !atEnd);
+    }
+    if (words.length) {
+      var lit = Math.round(progress(story) * 1.25 * words.length);
+      words.forEach(function (w, i) { w.classList.toggle("on", i < lit); });
+    }
+    if (app && chapters.length) {
+      var p = progress(app) * chapters.length;
+      setStep(Math.min(chapters.length - 1, Math.floor(p)));
+      Array.prototype.forEach.call(bars, function (b, i) { b.style.setProperty("--p", Math.min(1, Math.max(0, p - i)).toFixed(3)); });
+    }
+  };
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener("resize", update);
+  update();
 
   // ---- FAQ: search and topics ----
   var faq = document.querySelector("[data-faq]");
@@ -70,7 +140,7 @@
     });
   }
 
-  // ---- Forms: post to /send.php and show the reference ----
+  // ---- Forms: post to the form handler and show the reference ----
   document.querySelectorAll("form[data-form]").forEach(function (form) {
     var error = form.querySelector("[data-error]");
     var success = form.parentElement.querySelector("[data-success]");
