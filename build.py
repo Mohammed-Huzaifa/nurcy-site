@@ -459,7 +459,10 @@ def home():
       <p class="lead">Book a nurse from a registered {C['city']} hospital for injections, dressings and check-ups at home.</p>
       {store_buttons()}
     </div>
-    <figure class="arch hero-arch"><img src="/assets/img/nurse-home.jpg" width="1536" height="1024" alt="A nurse in a blue uniform checks an older woman's blood pressure at her bedside." fetchpriority="high"></figure>
+    <div class="hero-visual">
+      <figure class="arch hero-arch"><img src="/assets/img/hero-visit.jpg" srcset="/assets/img/hero-visit-720.jpg 720w, /assets/img/hero-visit.jpg 1240w" sizes="(min-width: 900px) 32rem, 92vw" width="1240" height="1559" alt="A nurse in a blue uniform checks an older woman's blood pressure at her bedside; they smile at each other." fetchpriority="high"></figure>
+      <div class="visit-card" aria-hidden="true"><span class="ok">{icon("check")}</span><span><small>Vitals check for Amma</small><b>Your nurse has arrived</b></span></div>
+    </div>
   </div>
 </section>
 
