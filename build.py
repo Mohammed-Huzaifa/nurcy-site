@@ -37,7 +37,7 @@ CONFIG = {
     "portal_url": "https://heal-home.vercel.app",
     "city": "Bengaluru",
     # Where the site is hosted: "vercel" (forms go to api/send.js) or "hostinger" (forms go to send.php).
-    "host": "vercel",
+    "host": "hostinger",
     "company": {
         "legal_name": "Hoardy Labs Private Limited",
         "cin": "U81100KA2026PTC231544",
